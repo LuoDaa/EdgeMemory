@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Memory Agent - 长期记忆助手</title>
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="title">
+        <span class="brand">Memory Agent</span>
+        <span class="subtitle">· 与 LLM 对话（记忆辅助）</span>
+      </div>
+      <div class="user-panel">
+        <label>User ID：</label>
+        <input id="user-id" type="text" value="luo" />
+        <a href="/graph" class="btn-ghost" style="margin-left: 8px;">记忆库图谱</a>
+        <button id="clear-btn" class="btn-secondary" style="margin-left: 8px;">清屏</button>
+      </div>
+    </header>
+
+    <main class="chat-container" id="chat-container">
+      <!-- 消息气泡会通过 JS 动态插入 -->
+    </main>
+
+    <section class="debug-panel">
+      <details id="debug-details">
+        <summary>写库 / 检索调试</summary>
+        <pre id="debug-output"></pre>
+      </details>
+    </section>
+
+    <footer class="input-panel">
+      <div class="hint">
+        例如：我喜欢喝燕麦拿铁，明天下午2点在3号楼开项目周会。
+      </div>
+      <textarea id="user-input" placeholder="请输入消息，Shift+Enter 换行，Enter 发送"></textarea>
+      <button id="send-btn">发送</button>
+    </footer>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>

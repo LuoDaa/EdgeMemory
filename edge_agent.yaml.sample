@@ -1,0 +1,45 @@
+# EdgeMemory Configuration
+# Copy this file to edge_agent.yaml and customize for your setup.
+
+# ── LLM Server (llama.cpp) ──
+llama_server:
+  host: localhost
+  port: 8080
+  model_path: models/your-model.gguf
+  n_gpu_layers: -1          # -1 = all layers on GPU
+  context_size: 8192
+
+# ── Embedding Server ──
+embedding:
+  host: localhost
+  port: 8081
+  model_path: models/embedding-model.gguf
+  n_gpu_layers: -1
+
+# ── LoRA Adapter (optional) ──
+lora:
+  enabled: false
+  adapter_path: models/lora-adapter.gguf
+  hot_swap: true            # Allow runtime LoRA switching
+
+# ── Memory Backends ──
+memory:
+  kuzu_path: artifacts/kuzu_db
+  lancedb_path: artifacts/lancedb
+
+# ── API Server ──
+server:
+  host: localhost
+  port: 8003
+  cors_origins:
+    - "http://localhost:8080"
+
+# ── Watchdog (auto-restart) ──
+watchdog:
+  enabled: true
+  check_interval_sec: 10
+
+# ── Resource Limits ──
+resources:
+  max_embedding_threads: 2
+  max_ingest_workers: 1

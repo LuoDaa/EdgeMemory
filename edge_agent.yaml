@@ -1,0 +1,32 @@
+# EdgeMemory Configuration
+# See edge_agent.yaml.sample for full documentation
+
+llama_server:
+  host: localhost
+  port: 8080
+  model_path: models/your-model.gguf
+  n_gpu_layers: -1
+  context_size: 8192
+
+embedding:
+  host: localhost
+  port: 8081
+  model_path: models/embedding-model.gguf
+  n_gpu_layers: -1
+
+lora:
+  enabled: false
+  adapter_path: models/lora-adapter.gguf
+  hot_swap: true
+
+server:
+  host: localhost
+  port: 8003
+
+memory:
+  kuzu_path: artifacts/kuzu_db
+  lancedb_path: artifacts/lancedb
+
+watchdog:
+  enabled: true
+  check_interval_sec: 10

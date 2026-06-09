@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>LoRA 合并上传</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#0b1522; color:#e6eef7; display:flex; justify-content:center; padding:20px; }
+    .card { width: min(560px, 100%); background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:18px; box-shadow:0 14px 40px rgba(0,0,0,0.3); }
+    h2 { margin:0 0 12px; }
+    label { display:block; margin:10px 0 4px; font-size:14px; color:#b4c2d4; }
+    input[type="text"], input[type="file"] { width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color:#e6eef7; }
+    button { margin-top:12px; width:100%; padding:12px; border:none; border-radius:10px; background: linear-gradient(135deg,#3adeb8,#4fe4ff); color:#052533; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:0.6; cursor:not-allowed; }
+    .status { margin-top:12px; font-size:14px; color:#b4c2d4; word-break:break-all; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>LoRA 合并上传</h2>
+    <label>服务地址（例：http://服务器IP:9000/upload_lora）</label>
+    <input id="endpoint" type="text" placeholder="http://localhost:9000/upload_lora">
+
+    <label>基座模型（可选，缺省使用服务器默认）</label>
+    <input id="base" type="text" placeholder="models/Qwen3-VL-4B-Instruct">
+
+    <label>输出目录名（可选）</label>
+    <input id="out" type="text" placeholder="例如 merged_job123">
+
+    <label>上传 LoRA zip 包</label>
+    <input id="file" type="file" accept=".zip">
+
+    <button id="btn">上传并合并</button>
+    <div class="status" id="status">等待上传…</div>
+  </div>
+
+  <script>
+    // 默认填为当前域名的 /upload_lora，避免 127.0.0.1 填错
+    const endpointInput = document.getElementById('endpoint');
+    if (!endpointInput.value) {
+      endpointInput.value = `${window.location.origin}/upload_lora`;
+    }
+
+    const btn = document.getElementById('btn');
+    const statusEl = document.getElementById('status');
+    btn.addEventListener('click', async () => {
+      const endpoint = document.getElementById('endpoint').value.trim();
+      const base = document.getElementById('base').value.trim();
+      const out = document.getElementById('out').value.trim();
+      const file = document.getElementById('file').files[0];
+      if (!endpoint) { statusEl.textContent = '请填写服务地址'; return; }
+      if (!file) { statusEl.textContent = '请先选择 LoRA zip 文件'; return; }
+      const fd = new FormData();
+      fd.append('file', file);
+      if (base) fd.append('base_model', base);
+      if (out) fd.append('out_name', out);
+      btn.disabled = true;
+      statusEl.textContent = '上传中…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          statusEl.textContent = `失败：${data.detail || res.status}`;
+        } else {
+          statusEl.innerHTML = `提交成功，job_id=${data.job_id}<br>输出目录：${data.out_dir}<br>可用 /status/${data.job_id} 查询状态`;
+        }
+      } catch (e) {
+        statusEl.textContent = `请求错误：${e}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

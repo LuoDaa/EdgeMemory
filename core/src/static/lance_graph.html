@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>文件图谱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/lib/three.min.js"></script>
+  <script src="/static/lib/3d-force-graph.min.js"></script>
+  <script src="/static/lib/three-spritetext.min.js"></script>
+</head>
+<body>
+  <div class="app graph-app">
+    <header class="app-header">
+      <div class="title">
+        <span class="brand">文件图谱</span>
+        <span class="subtitle">文件与摘要的关系视图</span>
+      </div>
+      <div class="user-panel">
+        <label>用户ID：</label>
+        <input id="lance-user-id" type="text" value="小智" />
+        <label>文档数上限：</label>
+        <input id="lance-limit" type="number" min="1" max="500" value="120" style="width:80px;" />
+        <button id="lance-refresh-btn" class="btn-secondary">刷新</button>
+        <label style="font-size:12px; display:flex; align-items:center; gap:4px;">
+          <input id="lance-auto" type="checkbox" />
+          自动刷新
+        </label>
+      </div>
+    </header>
+
+    <main class="graph-layout">
+      <div id="lance-graph-3d" class="graph-3d"></div>
+      <aside class="graph-sidebar">
+        <h3 class="graph-sidebar-title">节点详情</h3>
+        <div id="lance-details" class="graph-details">
+          <div class="muted">点击节点查看详情。</div>
+        </div>
+        <div class="graph-sidebar-hint">
+          颜色：蓝=用户，绿=分类，紫=文件，橙=摘要。点击文件可查看关键词与标签。
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/lance_graph.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build / Distribution
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Models (downloaded separately)
+models/
+*.gguf
+*.bin
+*.safetensors
+
+# Runtime artifacts
+artifacts/
+*.sqlite
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Packaging
+*.spec.bak
+_edge_agent/

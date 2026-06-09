@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EdgeMemory Memory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/chat.css" />
+</head>
+<body>
+  <div class="app" id="app" data-mode="hero" data-has-uploads="false">
+    <header class="topbar">
+      <a class="brand" href="/">EdgeMemory Memory</a>
+      <nav class="top-actions">
+        <a class="nav-btn" href="/graph">记忆图谱</a>
+        <a class="nav-btn" href="/lance_graph">文件图谱</a>
+      </nav>
+    </header>
+
+    <main class="stage">
+      <section class="hero" id="hero">
+        <h1>有什么可以帮忙的？</h1>
+        <p>拖入文件或图片，等待加载完成后开始对话。</p>
+      </section>
+
+      <section class="chat-wrap" id="chat-wrap">
+        <div class="chat-list" id="chat-list"></div>
+      </section>
+
+      <section class="composer" id="composer">
+        <div class="composer-top">
+          <button class="icon-btn" id="attach-btn" type="button">附件</button>
+          <input id="file-input" type="file" multiple accept=".docx,.pdf,.txt,.csv,.xls,.xlsx,.pptx,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.db,.sqlite,.sqlite3" />
+          <span class="attach-hint" id="attach-hint">拖入文件或图片</span>
+          <button class="ghost-btn" id="clear-files" type="button">清空</button>
+        </div>
+        <div class="file-chips" id="file-chips"></div>
+        <textarea id="prompt" placeholder="输入你的问题，Shift+Enter 换行"></textarea>
+        <div class="composer-actions">
+          <div class="composer-status">
+            <span class="upload-status" id="upload-status"></span>
+            <span class="global-status" id="global-status">准备就绪</span>
+          </div>
+          <button class="send-btn" id="send-btn" type="button">发送</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/chat.js"></script>
+</body>
+</html>

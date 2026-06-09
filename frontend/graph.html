@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>记忆图谱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/lib/three.min.js"></script>
+  <script src="/static/lib/3d-force-graph.min.js"></script>
+  <script src="/static/lib/three-spritetext.min.js"></script>
+</head>
+<body>
+  <div class="app graph-app">
+    <header class="app-header">
+      <div class="title">
+        <span class="brand">记忆图谱</span>
+        <span class="subtitle">图数据库查看器</span>
+      </div>
+      <div class="user-panel">
+        <label>用户ID：</label>
+        <input id="graph-user-id" type="text" value="小智" />
+        <button id="graph-refresh-btn" class="btn-secondary">刷新</button>
+        <label style="font-size:12px; display:flex; align-items:center; gap:4px;">
+          <input id="graph-auto" type="checkbox" />
+          自动刷新
+        </label>
+      </div>
+    </header>
+
+    <main class="graph-layout">
+      <div id="graph-3d" class="graph-3d"></div>
+      <aside class="graph-sidebar">
+        <h3 class="graph-sidebar-title">节点详情</h3>
+        <div id="graph-details" class="graph-details">
+          <div class="muted">点击节点查看详情。</div>
+        </div>
+        <div class="graph-sidebar-hint">
+          颜色：蓝=用户，绿=实体，橙=事件，紫=断言，灰=来源。
+          选择事件节点可更新/删除；表单用于新建事件。
+        </div>
+        <div class="graph-form">
+          <h4>新建事件</h4>
+          <label>摘要</label>
+          <textarea id="mem-text" placeholder="事件摘要"></textarea>
+          <label>事件类型</label>
+          <input id="mem-type" type="text" value="note" />
+          <label>隐私等级</label>
+          <select id="mem-sens">
+            <option value="public">公开</option>
+            <option value="normal" selected>普通</option>
+            <option value="sensitive">敏感</option>
+            <option value="secret">机密</option>
+          </select>
+          <label>重要性</label>
+          <input id="mem-imp" type="number" step="0.1" value="0.5" />
+          <button id="mem-create-btn">创建事件</button>
+          <div class="muted" style="margin-top:6px;">选择事件节点可更新或删除。</div>
+          <button id="mem-update-btn" class="btn-secondary" disabled>更新事件</button>
+          <button id="mem-delete-btn" class="btn-secondary" disabled>删除事件</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/graph.js"></script>
+</body>
+</html>

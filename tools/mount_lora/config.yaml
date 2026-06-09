@@ -1,0 +1,14 @@
+# Path to llama.cpp convert script (preferred) or set llama_cpp_dir below.
+convert_script: "convert_lora_to_gguf.py"
+
+# Optional: llama.cpp repo path (used to derive convert_script if not set).
+llama_cpp_dir: ""
+
+# Base model path or HF ID used for LoRA conversion.
+base_model: "Qwen/Qwen3-VL-4B-Instruct"
+
+# Output directory for GGUF LoRA adapters.
+output_dir: "lora_GGUF"
+
+# Active LoRA marker file used for manual switching.
+active_lora_file: "active_lora.txt"
